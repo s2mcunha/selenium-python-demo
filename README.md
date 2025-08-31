@@ -1,63 +1,78 @@
-# selenium-demo
-Automated testing of QA Test Hub (https://www.qatesthub.info/) using Selenium. This project demonstrates best practices and key feature coverage.
+# Selenium Python Demo
+
+This project demonstrates how to automate navigation menu tests for [QA Testing Hub](https://www.qatesthub.info/) using **Selenium WebDriver** and **pure Python** (no frameworks required).
 
 ## Project Structure
 
-selenium-demo/ ├── LICENSE ├── README.md ├── requirements.txt ├── pages/ │ ├── init.py │ └── base_page.py ├── tests/ │ ├── test_login.py │ └── test_navigation.py ├── results/ └── venv/ ├── Include/ ├── Lib/ │ └── site-packages/ ├── Scripts/ └── pyvenv.cfg
-
-
-## Setup
-
-1. Clone the repository:
-    ```sh
-    git clone https://github.com/yourusername/selenium-demo.git
-    cd selenium-demo
-    ```
-
-2. Create and activate a virtual environment:
-    ```sh
-    python -m venv venv
-    source venv/Scripts/activate  # On Windows
-    source venv/bin/activate      # On Unix or MacOS
-    ```
-
-3. Install the required dependencies:
-    ```sh
-    pip install -r requirements.txt
-    ```
-
-## Running Tests
-
-To run the tests, use the `pytest` command. For example:
-
-```sh
-pytest tests/test_login.py
+```
+selenium-python-demo/
+│
+├── pages/
+│   └── menu_page.py         # Page Object for menu interactions
+│
+├── resources/
+│   └── test_data.py         # Test data: URL and expected menu texts
+│
+├── tests/
+│   └── test_navigation_menu.py  # Main test script
+│
+├── requirements.txt         # Project dependencies
+└── README.md                # Project documentation
 ```
 
-You can also run all tests in the tests directory:
+## How It Works
 
+- The test script opens the website in Chrome.
+- For each menu option, it clicks the menu and checks if the expected text appears on the page.
+- Results are printed in the terminal, showing which tests passed or failed.
+- The browser closes automatically at the end.
+
+## Getting Started
+
+### 1. Install Dependencies
+
+Make sure you have Python 3.8+ installed.
+
+Install Selenium:
 ```sh
-pytest tests/
-``` 
+pip install selenium
+```
 
-## Directory Overview
-pages/: Contains page object model implementations.
-init.py: Indicates that the directory is a Python package.
-base_page.py: Base page class for common page methods.
-tests/: Contains the test cases.
-test_login.py: Test cases related to login functionality.
-test_navigation.py: Test cases related to navigation functionality.
-results/: Directory where test results are stored.
-venv/: Virtual environment directory.
-requirements.txt: List of dependencies required for the project.
-LICENSE: License file for the project.
-README.md: This file.
+Download the [ChromeDriver](https://chromedriver.chromium.org/downloads) that matches your Chrome version and add it to your system PATH.
+
+### 2. Project Setup
+
+- Place your files in the structure shown above.
+- Make sure your folder names are all **lowercase** (`pages`, `resources`, `tests`).
+
+### 3. Run the Test
+
+Open a terminal in the project root and run:
+```sh
+python -m tests.test_navigation_menu
+```
+or, if you are inside the `tests` folder:
+```sh
+python test_navigation_menu.py
+```
+
+### 4. Interpreting Results
+
+- `[PASS]` means the menu navigation worked and the expected text was found.
+- `[FAIL]` means the expected text was not found after clicking a menu option.
+- At the end, you will see a summary message.
+
+## Customization
+
+- To test other menu options or texts, edit `resources/test_data.py`.
+- To change how the menu is interacted with, edit `pages/menu_page.py`.
+
+## Troubleshooting
+
+- If you see `ModuleNotFoundError`, check your folder names and imports (they must be lowercase).
+- If Selenium cannot find ChromeDriver, ensure it is installed and in your PATH.
+- If the browser opens but nothing happens, check if the menu texts in `test_data.py` match exactly what appears on the website.
 
 ## License
-This project is licensed under the MIT License. See the LICENSE file for details.
 
-## Contributing
-Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
-
-## Contact
-For any questions or inquiries, please contact s2mcunha@hotmail.com.
+MIT License
